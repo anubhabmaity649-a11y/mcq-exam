@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCQ Exam — Unix &amp; Android (60 Questions)</title>
+  <meta name="description" content="Answer 60 shuffled Unix and Android multiple-choice questions, one at a time, then submit to see your answer sheet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark">✓</div>
+      <div class="brand-text">
+        <strong>MCQ EXAM</strong>
+        <small>UNIX · ANDROID · 60 QUESTIONS</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="shuffle-note">🔀 Questions &amp; options shuffled on every visit</span>
+      <button class="icon-btn" id="reshuffleBtn" title="Start a new shuffled set" aria-label="Start a new shuffled set">⟳</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============ EXAM ============ -->
+    <section id="examView" class="view active">
+      <div class="topbar">
+        <div class="topbar-left">
+          <span class="q-counter">Question <strong id="currentNo">1</strong> <span>/ 60</span></span>
+          <span class="pill" id="categoryPill">CATEGORY</span>
+        </div>
+        <div class="tally" id="tally">
+          <span class="tally-item correct"><b id="tallyCorrect">0</b> correct</span>
+          <span class="tally-item wrong"><b id="tallyWrong">0</b> wrong</span>
+          <span class="tally-item left"><b id="tallyLeft">60</b> left</span>
+        </div>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="question-card">
+        <div class="q-head">
+          <span class="q-badge">Q<span id="qBadgeNo">1</span></span>
+          <span class="q-category" id="qCategory">UNIX COMMANDS</span>
+          <span class="q-status" id="qStatus">Not answered</span>
+        </div>
+        <h2 id="questionText">Question text</h2>
+        <div class="options" id="options"></div>
+
+        <div class="nav-row">
+          <button class="btn nav-btn" id="backBtn">← Back</button>
+          <div class="nav-right">
+            <button class="btn submit-btn" id="submitBtn" hidden>Submit answers ✓</button>
+            <button class="btn primary nav-btn" id="nextBtn">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="numbers-panel">
+        <div class="numbers-head">
+          <h3>Jump to a question</h3>
+          <div class="legend">
+            <span><i class="lg answered"></i> Answered</span>
+            <span><i class="lg current"></i> Current</span>
+            <span><i class="lg pending"></i> Not answered</span>
+          </div>
+        </div>
+        <div class="numbers-grid" id="numbersGrid"></div>
+      </div>
+
+      <p class="exam-hint" id="examHint">Answer all 60 questions to unlock the Submit button.</p>
+    </section>
+
+    <!-- ============ ANSWER SHEET ============ -->
+    <section id="sheetView" class="view">
+      <div class="sheet-card">
+        <div class="sheet-top">
+          <div>
+            <div class="sheet-tag">SUBMITTED · ANSWER SHEET</div>
+            <h2 id="sheetTitle">Your results</h2>
+            <p id="sheetSummary">You answered 0 of 60 questions.</p>
+          </div>
+          <div class="score-circle" id="scoreCircle"><span id="scorePct">0%</span></div>
+        </div>
+
+        <div class="result-stats">
+          <div class="rstat good"><b id="finalCorrect">0</b><small>Correct answers</small></div>
+          <div class="rstat bad"><b id="finalWrong">0</b><small>Wrong answers</small></div>
+          <div class="rstat"><b id="finalSkipped">0</b><small>Unanswered</small></div>
+          <div class="rstat"><b id="finalTotal">60</b><small>Total questions</small></div>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="btn primary" id="newSetBtn">⟳ New shuffled set</button>
+          <button class="btn ghost" id="backToExamBtn">← Back to my answers</button>
+        </div>
+
+        <div class="sheet-list-head">
+          <h3>All questions</h3>
+          <span>Green = correct · Red = wrong</span>
+        </div>
+        <div class="sheet-list" id="sheetList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">60 questions from <code>unix.pdf</code> · Every visit shuffles questions and options · Built for small groups</footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
